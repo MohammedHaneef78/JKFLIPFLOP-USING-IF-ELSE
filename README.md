@@ -37,12 +37,50 @@ The maximum possible groupings of adjacent ones are already shown in the figure.
 /* write all the steps invloved */
 
 **PROGRAM**
-
-/* Program for flipflops and verify its truth table in quartus using Verilog programming. Developed by: RegisterNumber:
-*/
+```
+module exp4_jkff(q, qb,j,k,clock,reset);
+    input j,k,clock,reset;
+    output reg q, qb;
+always @ (posedge (clock))
+    begin 
+        if (!reset)
+            begin
+               q <= q;
+               qb <=qb;
+            end   
+				else
+            begin
+               if (j == 0 && k == 0)
+                    begin
+                    q <= q;
+                    qb <= qb;
+                    end 
+		else if (j != k)
+                    begin
+                    q <= j;
+                    qb <= k;
+                    end
+               else if (j == 1 && k == 1) 
+                    begin 
+                    q <= ~q; 
+                    qb <= ~qb; 
+                    end 
+            end
+end  
+endmodule
+```
 
 **RTL LOGIC FOR FLIPFLOPS**
 
+
+<img width="1760" height="981" alt="image" src="https://github.com/user-attachments/assets/a664d8af-85b1-423d-baec-fd052c74a358" />
+
+
 **TIMING DIGRAMS FOR FLIP FLOPS**
 
+<img width="1918" height="800" alt="image" src="https://github.com/user-attachments/assets/bdfa2a1e-17ed-4972-af93-2b2fd95c5d8a" />
+
+
 **RESULTS**
+
+Thus the Serial-In Serial-Out shift register is implemented and verified.
